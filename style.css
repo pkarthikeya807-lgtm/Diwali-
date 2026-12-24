@@ -1,0 +1,740 @@
+/* Basic Setup */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    font-family: "Segoe UI", sans-serif;
+    overflow: hidden;
+}
+
+body {
+    background: #10051f;
+    color: white;
+}
+
+.page {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* First Page */
+
+#welcomePage {
+    background:
+        radial-gradient(circle at center,
+            #4b1248 0%,
+            #1a092b 50%,
+            #090315 100%);
+}
+
+.question-box {
+    width: min(90%, 600px);
+    padding: 35px 25px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 0 35px rgba(255, 140, 0, 0.15),
+        inset 0 0 20px rgba(255, 255, 255, 0.03);
+
+    backdrop-filter: blur(10px);
+}
+
+.diyas {
+    font-size: clamp(30px, 6vw, 50px);
+    margin-bottom: 25px;
+
+    animation: diyaGlow 2s infinite alternate;
+}
+
+.question-box h1 {
+    font-size: clamp(24px, 5vw, 38px);
+    line-height: 1.4;
+
+    color: #ffe8a3;
+
+    text-shadow: 0 0 15px rgba(255, 165, 0, 0.4);
+
+    margin-bottom: 35px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.yes-btn,
+.no-btn {
+    padding: 14px 35px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    border-radius: 50px;
+}
+
+.yes-btn {
+    color: #fff;
+    background: linear-gradient(135deg,
+            #ff416c,
+            #ff4b2b);
+
+    box-shadow: 0 0 20px rgba(255, 65, 108, 0.4);
+}
+
+.no-btn {
+    color: #fff;
+    background: #554267;
+
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+
+/* Celebration Page */
+
+#celebrationPage {
+    background:
+        radial-gradient(ellipse at bottom,
+            #35104d 0%,
+            #160625 50%,
+            #03010a 100%);
+}
+
+#fireworksCanvas {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+.celebration-content {
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+
+    width: 100%;
+    padding: 20px;
+}
+
+.happy-text {
+    font-size: clamp(30px, 7vw, 65px);
+    font-weight: bold;
+
+    color: #ffdf76;
+
+    text-shadow:
+        0 0 10px #ff9d00,
+        0 0 30px #ff4500,
+        0 0 60px #ff1493;
+
+    animation: happyGlow 2s infinite alternate;
+}
+
+.love-text {
+    margin-top: 20px;
+
+    font-size: clamp(16px, 3.5vw, 23px);
+
+    color: #ffd9ef;
+    line-height: 1.6;
+}
+
+
+/* Clickable Cracker */
+
+.cracker-container {
+    margin-top: 35px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cracker-btn {
+    font-size: clamp(70px, 15vw, 130px);
+
+    background: transparent;
+    border: none;
+
+    animation: crackerFloat 2s ease-in-out infinite;
+
+    filter: drop-shadow(0 0 20px #ff8c00);
+}
+
+.cracker-instruction {
+    margin-top: 20px;
+
+    font-size: clamp(14px, 3vw, 18px);
+    color: #ffe8c2;
+
+    animation: instructionGlow 2s infinite alternate;
+}
+
+.bottom-diyas {
+    margin-top: 40px;
+
+    font-size: clamp(25px, 6vw, 45px);
+
+    animation: diyaGlow 2s infinite alternate;
+}
+
+
+/* Popup */
+
+.popup {
+    position: fixed;
+    inset: 0;
+
+    z-index: 10;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+}
+
+.popup-box {
+    width: min(85%, 350px);
+
+    padding: 35px 25px;
+
+    text-align: center;
+
+    background: linear-gradient(135deg,
+            #4b1248,
+            #240a36);
+
+    border: 1px solid #ffb6c1;
+    border-radius: 25px;
+
+    box-shadow: 0 0 35px rgba(255, 105, 180, 0.3);
+
+    animation: popupAppear 0.4s ease;
+}
+
+.popup-heart {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.popup-box h2 {
+    font-size: 25px;
+    color: #ffe8a3;
+
+    margin-bottom: 25px;
+}
+
+
+/* Animations */
+
+@keyframes happyGlow {
+    from {
+        text-shadow:
+            0 0 10px #ff9d00,
+            0 0 25px #ff4500;
+    }
+
+    to {
+        text-shadow:
+            0 0 20px #ffd700,
+            0 0 50px #ff1493,
+            0 0 80px #ff4500;
+    }
+}
+
+@keyframes crackerFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
+
+@keyframes diyaGlow {
+    from {
+        filter: drop-shadow(0 0 5px #ff8c00);
+    }
+
+    to {
+        filter: drop-shadow(0 0 20px #ffd700);
+    }
+}
+
+@keyframes instructionGlow {
+    from {
+        opacity: 0.6;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes popupAppear {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 480px) {
+
+    .question-box {
+        padding: 30px 18px;
+    }
+
+    .question-box h1 {
+        margin-bottom: 25px;
+    }
+
+    .buttons {
+        gap: 15px;
+    }
+
+    .yes-btn,
+    .no-btn {
+        padding: 12px 28px;
+        font-size: 16px;
+    }
+
+    .celebration-content {
+        padding: 15px;
+    }
+
+    .love-text {
+        margin-top: 15px;
+    }
+
+    .cracker-container {
+        margin-top: 25px;
+    }
+}
+
+
+/* Romantic Diwali Love Page */
+
+#lovePage {
+    background:
+        radial-gradient(circle at 50% 40%,
+            #50104e,
+            #180522 65%,
+            #05010c);
+}
+
+.love-scene {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    padding: 20px;
+    text-align: center;
+}
+
+.moon {
+    position: absolute;
+
+    top: 7%;
+    right: 10%;
+
+    font-size: 50px;
+
+    animation: moonGlow 3s infinite alternate;
+}
+
+.stars {
+    position: absolute;
+
+    top: 15%;
+    left: 5%;
+
+    width: 90%;
+
+    font-size: 25px;
+    letter-spacing: 20px;
+
+    animation: starsTwinkle 2s infinite alternate;
+}
+
+.love-title {
+    color: #ffe4a3;
+
+    font-size: clamp(22px, 5vw, 40px);
+
+    margin-bottom: 20px;
+
+    text-shadow: 0 0 20px #ff8c00;
+}
+
+
+/* Boy and Girl */
+
+.couple {
+    display: flex;
+
+    align-items: flex-end;
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 20px;
+}
+
+.person {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    font-size: clamp(40px, 10vw, 80px);
+}
+
+.boy {
+    animation: boyMove 2s ease-in-out infinite;
+}
+
+.girl {
+    animation: girlMove 2s ease-in-out infinite;
+    animation-delay: 0.3s;
+}
+
+.head {
+    animation: headMove 2s ease-in-out infinite;
+}
+
+.body {
+    margin-top: -10px;
+}
+
+
+/* Cracker Scene */
+
+.cracker-scene {
+    position: relative;
+
+    width: 200px;
+    height: 150px;
+
+    margin-top: 10px;
+}
+
+.sparkler {
+    position: absolute;
+
+    top: 20px;
+    left: 50%;
+
+    font-size: 35px;
+
+    transform: translateX(-50%);
+
+    animation: sparklerBurn 0.5s infinite alternate;
+}
+
+.cracker {
+    position: absolute;
+
+    bottom: 10px;
+    left: 50%;
+
+    font-size: 55px;
+
+    transform: translateX(-50%);
+
+    animation: crackerShake 0.4s infinite;
+}
+
+.blast {
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    font-size: 70px;
+
+    transform: translateX(-50%) scale(0);
+
+    opacity: 0;
+}
+
+
+/* Text */
+
+.lighting-text {
+    font-size: clamp(16px, 4vw, 22px);
+
+    color: #ffe7b2;
+
+    margin-top: 10px;
+}
+
+.final-message {
+    margin-top: 20px;
+
+    animation: messageAppear 1.5s ease forwards;
+}
+
+.final-message h1 {
+    font-size: clamp(28px, 7vw, 55px);
+
+    color: #ffdf76;
+
+    text-shadow:
+        0 0 15px #ff4500,
+        0 0 35px #ff1493;
+
+    animation: happyGlow 2s infinite alternate;
+}
+
+.final-message p {
+    margin-top: 15px;
+
+    font-size: clamp(15px, 3.5vw, 22px);
+
+    line-height: 1.6;
+
+    color: #ffe5ef;
+}
+
+.love-forever {
+    color: #ffb6c1 !important;
+}
+
+
+/* Back Button */
+
+.back-btn {
+    position: absolute;
+
+    bottom: 20px;
+
+    padding: 12px 25px;
+
+    border-radius: 30px;
+
+    color: white;
+
+    background: linear-gradient(135deg,
+            #ff416c,
+            #ff4b2b);
+
+    font-size: 15px;
+    font-weight: bold;
+}
+
+
+/* Animation Classes */
+
+.cracker-scene.burst .cracker {
+    animation: crackerBurst 0.4s forwards;
+}
+
+.cracker-scene.burst .sparkler {
+    animation: sparklerExplode 0.4s forwards;
+}
+
+.cracker-scene.burst .blast {
+    animation: blastAppear 3s forwards;
+}
+
+
+/* Keyframes */
+
+@keyframes boyMove {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes girlMove {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes headMove {
+
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+
+    50% {
+        transform: rotate(5deg);
+    }
+}
+
+@keyframes crackerShake {
+
+    0%,
+    100% {
+        transform: translateX(-50%) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateX(-50%) rotate(5deg);
+    }
+}
+
+@keyframes sparklerBurn {
+    from {
+        filter: drop-shadow(0 0 5px #ffcc00);
+    }
+
+    to {
+        filter: drop-shadow(0 0 25px #ff4500);
+    }
+}
+
+@keyframes crackerBurst {
+    0% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(-50%) scale(2);
+    }
+}
+
+@keyframes sparklerExplode {
+    to {
+        opacity: 0;
+        transform: translateX(-50%) scale(3);
+    }
+}
+
+@keyframes blastAppear {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) scale(0);
+    }
+
+    30% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.5);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(-50%) scale(3);
+    }
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes moonGlow {
+    from {
+        filter: drop-shadow(0 0 5px #fff);
+    }
+
+    to {
+        filter: drop-shadow(0 0 25px #ffd700);
+    }
+}
+
+@keyframes starsTwinkle {
+    from {
+        opacity: 0.3;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
